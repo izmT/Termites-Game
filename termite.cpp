@@ -38,25 +38,23 @@ TEST_CASE("toString"){
 
 */
 
-#include <cstdlib>
-
 Termite::Termite(int idT, Coord coord, Direction direction)
   : num(idT), c(coord), dir(direction), brind(false) {}
 
 void Termite::toString() const {
   std::cout << "Termite " << num << " en (" << c.getLig() << ", " << c.getCol() << ") direction : ";
   switch (dir) {
-    case HAUT:
-      std::cout << "haut";
+    case Direction::nord:
+      std::cout << "nord";
       break;
-    case BAS:
-      std::cout << "bas";
+    case Direction::sud:
+      std::cout << "sud";
       break;
-    case GAUCHE:
-      std::cout << "gauche";
+    case Direction::est:
+      std::cout << "est";
       break;
-    case DROITE:
-      std::cout << "droite";
+    case Direction::ouest:
+      std::cout << "ouest";
       break;
   }
   std::cout << std::endl;
@@ -69,16 +67,16 @@ Direction Termite::directionTermite(Termite T) const{
 Coord Termite::devant(Termite T) const{
 	Coord c;
 	switch(T.dir){
-		case HAUT:
+		case Direction::nord:
 			c = {T.c.getLig()-1,T.c.getCol()};
 			break;
-		case BAS:
+		case Direction::sud:
 			c = {T.c.getLig()+1,T.c.getCol()};
 			break;
-		case GAUCHE:
+		case Direction::est:
 			c = {T.c.getLig(),T.c.getCol()-1};
 			break;
-		case DROITE:
+		case Direction::ouest:
 			c = {T.c.getLig(),T.c.getCol()+1};
 			break;
 	}
@@ -91,34 +89,34 @@ bool Termite::porteBrindille(Termite T) const{
 
 void Termite::tourneADroite(Termite T){
 	switch(T.dir){
-		case HAUT:
-			T.dir = DROITE;
+		case Direction::nord:
+			T.dir = Direction::ouest;
 			break;
-		case BAS:
-			T.dir = GAUCHE;
+		case Direction::sud:
+			T.dir = est;
 			break;
-		case GAUCHE:
-			T.dir = HAUT;
+		case est:
+			T.dir = Direction::nord;
 			break;
-		case DROITE:
-			T.dir = BAS;
+		case ouest:
+			T.dir = sud;
 			break;
 	}
 }
 
 void Termite::tourneAGauche(Termite T){
 	switch(T.dir){
-		case HAUT:
-			T.dir = GAUCHE;
+		case Direction::nord:
+			T.dir = Direction::est;
 			break;
-		case BAS:
-			T.dir = DROITE;
+		case Direction::sud:
+			T.dir = Direction::ouest;
 			break;
-		case GAUCHE:
-			T.dir = BAS;
+		case est:
+			T.dir = sud;
 			break;
-		case DROITE:
-			T.dir = HAUT;
+		case ouest:
+			T.dir = nord;
 			break;
 	}
 }
