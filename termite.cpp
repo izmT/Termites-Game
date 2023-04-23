@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include <iostream>
 #include <array>
+#include <cstdlib>
 
 using namespace std;
 
@@ -9,7 +10,7 @@ using namespace std;
 #include "coord.hpp"
 #include "grille.hpp"
 #include "termite.hpp"
-
+/*
 Termite::Termite(int idT,Coord coord,Direction direction) : num{idT}, c{coord} , dir{direction} {
 	brind = false;
 }
@@ -33,5 +34,102 @@ TEST_CASE("toString"){
 	ostringstream term ;
 	term<<t.toString();
 	CHECK(term.str() == "T");
+}
+
+*/
+
+#include <cstdlib>
+
+Termite::Termite(int idT, Coord coord, Direction direction)
+  : num(idT), c(coord), dir(direction), brind(false) {}
+
+void Termite::toString() const {
+  std::cout << "Termite " << num << " en (" << c.getLig() << ", " << c.getCol() << ") direction : ";
+  switch (dir) {
+    case HAUT:
+      std::cout << "haut";
+      break;
+    case BAS:
+      std::cout << "bas";
+      break;
+    case GAUCHE:
+      std::cout << "gauche";
+      break;
+    case DROITE:
+      std::cout << "droite";
+      break;
+  }
+  std::cout << std::endl;
+}
+
+Direction Termite::directionTermite(Termite T) const{
+	return T.dir;
+}
+
+Coord Termite::devant(Termite T) const{
+	Coord c;
+	switch(T.dir){
+		case HAUT:
+			c = {T.c.getLig()-1,T.c.getCol()};
+			break;
+		case BAS:
+			c = {T.c.getLig()+1,T.c.getCol()};
+			break;
+		case GAUCHE:
+			c = {T.c.getLig(),T.c.getCol()-1};
+			break;
+		case DROITE:
+			c = {T.c.getLig(),T.c.getCol()+1};
+			break;
+	}
+	return c;
+}
+
+bool Termite::porteBrindille(Termite T) const{
+	return T.brind;
+}
+
+void Termite::tourneADroite(Termite T){
+	switch(T.dir){
+		case HAUT:
+			T.dir = DROITE;
+			break;
+		case BAS:
+			T.dir = GAUCHE;
+			break;
+		case GAUCHE:
+			T.dir = HAUT;
+			break;
+		case DROITE:
+			T.dir = BAS;
+			break;
+	}
+}
+
+void Termite::tourneAGauche(Termite T){
+	switch(T.dir){
+		case HAUT:
+			T.dir = GAUCHE;
+			break;
+		case BAS:
+			T.dir = DROITE;
+			break;
+		case GAUCHE:
+			T.dir = BAS;
+			break;
+		case DROITE:
+			T.dir = HAUT;
+			break;
+	}
+}
+
+void Termite::tourneAleat(Termite T){
+	float alea = ((float) rand() / RAND_MAX);
+	if (alea < probaTourner){
+		tourneADroite(T);
+	}
+	else if (alea < 2*probaTourner){
+		tourneAGauche(T);
+	}
 }
 
