@@ -1,8 +1,10 @@
 #ifndef TERMITE_HPP
 #define TERMITE_HPP
+
 #include "coord.hpp"
 #include "grille.hpp"
 #include <vector>
+
 using namespace std;
 #include "doctest.h"
 
@@ -10,12 +12,14 @@ class Termite{
 	public:
 		Termite(int idT,Coord coord,Direction direction);
 		void toString() const;
-		Direction directionTermite(Termite T) const;
-		Coord devant(Termite T) const;
-		bool porteBrindille(Termite T) const;
-		void tourneADroite(Termite T);
-		void tourneAGauche(Termite T);
-		void tourneAleat(Termite T);
+		//Direction directionTermite(Termite T) const;
+        Direction directionTermite() const;
+		//Coord devant(Termite T) const;
+        Coord devant() const;
+		bool porteBrindille() const;
+		void tourneADroite();
+		void tourneAGauche();
+		void tourneAleat();
 	private:
 		int num;
 		Coord c;

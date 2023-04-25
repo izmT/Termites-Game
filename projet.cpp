@@ -1,5 +1,6 @@
 #include "coord.hpp"
 #include "grille.hpp"
+#include "termite.hpp"
 #include <iostream>
 using namespace std;
 

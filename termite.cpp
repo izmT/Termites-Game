@@ -1,8 +1,9 @@
 #include <stdexcept>
 #include <iostream>
 #include <array>
+#include <sstream>
 #include <cstdlib>
-
+#include<ctime>
 using namespace std;
 
 //#define DOCTEST_CONFIG_IMPLEMENT
@@ -10,124 +11,89 @@ using namespace std;
 #include "coord.hpp"
 #include "grille.hpp"
 #include "termite.hpp"
-/*
-Termite::Termite(int idT,Coord coord,Direction direction) : num{idT}, c{coord} , dir{direction} {
-	brind = false;
-}
 
-void Termite::toString(){
+Termite::Termite(int idT,Coord coord,Direction direction) : num{idT}, c{coord} , dir{direction},brind{false} {}
+
+void Termite::toString() const{
 	switch(dir){
-	case  Direction :: nord ; cout<<"T";
-	case  Direction :: sud ; cout<<"|";
-	case  Direction :: est ; cout<<"-|" ;
-	case  Direction :: ouest ; cout<<"|-" ;
-	case  Direction :: nord_ouest ; cout<<"/-";
-	case  Direction :: nord_est ; cout<<"-\/" ;
-	case  Direction :: nord_ouest ; cout<<"/-";
-	case  Direction :: sud_ouest ; cout<<"\-";
-	case  Direction :: sud_est ; cout<<"-/" ;
+		case  Direction :: nord : cout<<"T";break;
+		case  Direction :: sud : cout<<"|";break;
+		case  Direction :: est : cout<<"-|" ;break;
+		case  Direction :: ouest : cout<<"|-" ;break;
+		case  Direction :: nord_ouest : cout<<"/-";break;
+		case  Direction :: nord_est : cout<<"-\\" ;break;
+		case  Direction :: sud_ouest : cout<<"\\-";break;
+		case  Direction :: sud_est : cout<<"-/" ;break;
 	}
+	cout<<endl;
 }
 
-TEST_CASE("toString"){
-	Termite t = Termite(3,Coord{24,7},Direction::nord);
-	ostringstream term ;
-	term<<t.toString();
-	CHECK(term.str() == "T");
+
+Direction Termite::directionTermite() const{
+    return dir;
 }
 
-*/
 
-Termite::Termite(int idT, Coord coord, Direction direction)
-  : num(idT), c(coord), dir(direction), brind(false) {}
-
-void Termite::toString() const {
-  std::cout << "Termite " << num << " en (" << c.getLig() << ", " << c.getCol() << ") direction : ";
-  switch (dir) {
-    case Direction::nord:
-      std::cout << "nord";
-      break;
-    case Direction::sud:
-      std::cout << "sud";
-      break;
-    case Direction::est:
-      std::cout << "est";
-      break;
-    case Direction::ouest:
-      std::cout << "ouest";
-      break;
-  }
-  std::cout << std::endl;
+TEST_CASE("direction termite"){
+	Termite termite_1 = Termite(1,Coord{5,18},Direction :: nord_ouest);
+	Termite termite_2 = Termite(2,Coord{12,7},Direction :: sud_ouest);
+	Termite termite_3 = Termite(3,Coord{29,0},Direction :: ouest);
+	Termite termite_4 = Termite(4,Coord{1,15},Direction :: est);
+	CHECK(termite_1.directionTermite() == Direction :: nord_ouest);
+	CHECK(termite_2.directionTermite() == Direction :: sud_ouest);
+	CHECK(termite_3.directionTermite() == Direction :: ouest);
+	CHECK(termite_4.directionTermite() == Direction :: est);
 }
 
-Direction Termite::directionTermite(Termite T) const{
-	return T.dir;
+Coord Termite::devant() const{
+	return devantCoord(c , dir);
 }
 
-Coord Termite::devant(Termite T) const{
-	Coord c;
-	switch(T.dir){
-		case Direction::nord:
-			c = {T.c.getLig()-1,T.c.getCol()};
-			break;
-		case Direction::sud:
-			c = {T.c.getLig()+1,T.c.getCol()};
-			break;
-		case Direction::est:
-			c = {T.c.getLig(),T.c.getCol()-1};
-			break;
-		case Direction::ouest:
-			c = {T.c.getLig(),T.c.getCol()+1};
-			break;
-	}
-	return c;
+TEST_CASE("coordonnée devant termite"){
+	Termite termite_1 = Termite(1,Coord(10,5),Direction :: nord_ouest);
+	Termite termite_2 = Termite(2,Coord(0,0),Direction :: nord);
+	Termite termite_3 = Termite(3,Coord(tailleGrille-1,0),Direction :: ouest);
+	Termite termite_4 = Termite(4,Coord(0,tailleGrille-1),Direction :: nord);
+	Termite termite_5 = Termite(4,Coord(tailleGrille-1,tailleGrille-1),Direction :: est);
+	//Termite en milieu de la grille
+	CHECK(termite_1.devant().getCol() == 9);
+    CHECK(termite_1.devant().getLig() == 4);
+
+	//termite dans le coin en haut à gauche
+	CHECK_THROWS(termite_2.devant()); 
+	//termite dans le coin en bas à gauche
+	CHECK_THROWS(termite_3.devant());
+	//termite dans le coin en haut à droite
+	CHECK_THROWS(termite_4.devant()); 
+	//termite dans le coin en bas à droite
+	CHECK_THROWS(termite_5.devant()); 
 }
 
-bool Termite::porteBrindille(Termite T) const{
-	return T.brind;
+
+bool Termite::porteBrindille() const{
+	return brind;
 }
 
-void Termite::tourneADroite(Termite T){
-	switch(T.dir){
-		case Direction::nord:
-			T.dir = Direction::ouest;
-			break;
-		case Direction::sud:
-			T.dir = est;
-			break;
-		case est:
-			T.dir = Direction::nord;
-			break;
-		case ouest:
-			T.dir = sud;
-			break;
-	}
+void Termite::tourneADroite(){
+	dir = aDroite(dir);
 }
 
-void Termite::tourneAGauche(Termite T){
-	switch(T.dir){
-		case Direction::nord:
-			T.dir = Direction::est;
-			break;
-		case Direction::sud:
-			T.dir = Direction::ouest;
-			break;
-		case est:
-			T.dir = sud;
-			break;
-		case ouest:
-			T.dir = nord;
-			break;
-	}
+void Termite::tourneAGauche(){
+	dir = aGauche(dir);
 }
 
-void Termite::tourneAleat(Termite T){
-	float alea = ((float) rand() / RAND_MAX);
+void Termite::tourneAleat(){
+	srand(time(NULL));
+	float alea = (double)rand()/RAND_MAX; //donne un nombre décimale compris entre 0 et 1
 	if (alea < probaTourner){
-		tourneADroite(T);
+		tourneADroite();
 	}
 	else if (alea < 2*probaTourner){
-		tourneAGauche(T);
+		tourneAGauche();
 	}
 }
+
+
+
+
 
