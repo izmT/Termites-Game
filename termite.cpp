@@ -93,7 +93,71 @@ void Termite::tourneAleat(){
 	}
 }
 
+// NOUVELLES FONCTIONS 
+/*
+bool laVoieEstLibre(const Grille& g, const Termite& T) {
+    Coord coord = T.devant();
+    return g.estVide(coord);
+}
 
+bool brindilleEnFace(const Grille& g, const Termite& T) {
+    Coord coord = T.devant();
+    return g.contientBrindille(coord);
+}
+
+void chargeBrindille(Grille& g, Termite& T) {
+    if (!T.porteBrindille() && brindilleEnFace(g, T)) {
+        T.prendBrindille();
+        g.enleveBrindille(T.devant());
+    }
+}
+
+void avanceTermite(Grille& g, Termite& T) {
+    if (laVoieEstLibre(g, T)) {
+        g.enleveTermite(T.coordonnee());
+        Coord coord = T.devant();
+        T.setCoord(coord);
+        g.poseTermite(coord, T.numTermite());
+    }
+}
+
+
+
+int voisinsLibres(const Grille& g, const Termite& T){
+    int libre = 0;
+    Coord coords[] = {{T.c.x-1, T.c.y}, {T.c.x+1, T.c.y}, {T.c.x, T.c.y-1}, {T.c.x, T.c.y+1}};
+    for (int i = 0; i < 4; i++){
+        if(g.estVide(coords[i])) libre++;
+    }
+    return libre;
+}
+
+void avance(Grille& g, Termite& T) {
+    if (T.porteBrindille()) {
+        g.poseBrindille(T.devant());
+        T.dechargeBrindille();
+    }
+    else if (g.contientBrindille(T.devant())) {
+        T.chargeBrindille();
+        g.enleveBrindille(T.devant());
+    }
+    else {
+        T.avance();
+    }
+}
+
+void marcheAleatoire(Grille& g, Termite& T) {
+    Direction nouvelle_direction = T.directionAleatoire();
+    Coord coord = T.devant(nouvelle_direction);
+    if (g.estVide(coord)) {
+        g.enleveTermite(T.coordonnee());
+        T.setDirection(nouvelle_direction);
+        T.setCoord(coord);
+        g.poseTermite(coord, T.numTermite());
+    }
+}
+
+*/
 
 
 
